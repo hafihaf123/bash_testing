@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+_log_description() {
+    local description="$1"
+    local max_length="${2:-75}"
+
+    if [[ ${#description} -lt "$max_length" ]]; then
+        printf "%-${max_length}s" "$description"
+        return 0
+    fi
+
+    printf "%s  " "$description"
+}
